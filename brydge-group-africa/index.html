@@ -657,10 +657,7 @@
   }
   /* mêmes tailles que le hero de la page Groupe (groupe.html) */
   .hero-txt h1 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: var(--navy); }
-  .hero-txt h1 em {
-    font-style: normal; background: linear-gradient(90deg, var(--violet), var(--cyan) 55%, var(--green));
-    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-  }
+  .hero-txt h1 em { font-style: normal; color: var(--navy); }   /* version bleu profond demandée (ancien dégradé violet → vert retiré) */
   .hero-txt .hero-intro { margin-top: 20px; max-width: 560px; font-size: 1.05rem; line-height: 1.7; }
   .hero-txt .hero-intro-2 { margin-top: 10px; }
   .hero-txt .btn-row { margin-top: 32px; flex-wrap: nowrap; gap: clamp(8px, 0.8vw, 14px); }
@@ -1361,7 +1358,7 @@
 .maison .g-as {--glow: var(--cyan);}
 .maison .globe-wrap {margin: clamp(38px, 5vw, 66px) auto 0;}
 @media (max-width: 1000px) {
-.maison #implantations {overflow-x: clip;}
+.maison #pays {overflow-x: clip;}
 .maison .globe-wrap {margin-top: calc(clamp(38px, 5vw, 66px) + 13vw);
       margin-bottom: 13vw;}
 }
@@ -1696,6 +1693,10 @@
 .maison .impl-photo { position: relative; margin: 0 0 6%; aspect-ratio: 1.2 / 1; }
 .maison .impl-photo-fond { position: absolute; inset: 16% 0 0 0; border-radius: 32px; background: radial-gradient(ellipse 70% 60% at 50% 35%, #fff 0%, #ece3fb 55%, #d9c6f7 100%); box-shadow: 0 30px 64px rgba(40,30,80,0.14); }
 .maison .impl-photo img { position: absolute; left: -6%; bottom: 0; width: 112%; max-width: none; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent); mask-image: linear-gradient(to bottom, #000 88%, transparent); }
+/* photo pleine (non détourée) : cadre arrondi, sans débord ni fondu */
+.maison .impl-photo.impl-photo-cadre { aspect-ratio: 3 / 2; }
+.maison .impl-photo-cadre .impl-photo-fond { display: none; }   /* pas de fond violet derrière la photo */
+.maison .impl-photo-cadre img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; border-radius: 28px; -webkit-mask-image: none; mask-image: none; box-shadow: 0 24px 50px rgba(40,30,80,0.16); }
 .maison .impl-photo figcaption { position: absolute; z-index: 2; left: -4%; bottom: -8%; padding: 16px 20px; border-radius: 18px; background: var(--navy-800, #141c52); color: #fff; box-shadow: 0 22px 44px rgba(18,26,68,0.3); }
 .maison .impl-photo figcaption b { display: block; font-size: 0.95rem; color: #fff; }
 .maison .impl-photo figcaption span { display: block; margin-top: 4px; font-size: 0.82rem; color: rgba(255,255,255,0.72); }
@@ -1704,6 +1705,7 @@
 .maison .impl-txt p { margin-top: 18px; font-size: 1.04rem; line-height: 1.75; color: #4a5062; }
 .maison .impl-txt p.fort { font-weight: 700; color: var(--navy); }
 @media (max-width: 900px) { .maison .impl-tete { grid-template-columns: 1fr; } .maison .impl-titre { margin-bottom: 0; } .maison .impl-photo { width: min(520px, 100%); margin: -36px auto 2%; order: 0; } .maison .impl-photo img { left: 0; width: 100%; } .maison .impl-photo figcaption { left: 0; } }
+@media (max-width: 900px) { .maison .impl-photo.impl-photo-cadre { margin: 22px auto 9%; width: min(520px, 94%); } }
 .maison .impl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); margin-top: clamp(40px, 5vw, 64px); }
 .maison .impl-carte { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 4 / 5.6; border-radius: 28px;
   background: radial-gradient(ellipse 90% 70% at 70% 18%, color-mix(in srgb, var(--c) 70%, #fff) 0%, var(--c) 45%, var(--c2) 100%);
@@ -1719,6 +1721,7 @@
 .maison #rdc h3 { font-size: clamp(1.15rem, 1.45vw, 1.35rem); line-height: 1.15; }
 .maison .impl-btn { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 18px; justify-content: space-between; white-space: normal; text-align: left; line-height: 1.35; box-shadow: 0 12px 28px rgba(18,26,68,0.25); }
 .maison .impl-region { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: clamp(30px, 3.5vw, 46px); text-align: center; }
+.maison .impl-region h3 { max-width: 760px; margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.25; color: var(--navy); }
 .maison .impl-region p { max-width: 620px; font-size: 1.05rem; line-height: 1.65; color: #4a5062; }
 .maison .projets-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2vw, 26px); margin-top: clamp(36px, 4.5vw, 60px); }
 /* cartes « projets » : le texte à gauche, une personne à droite posée sur une forme neutre */
@@ -1794,6 +1797,8 @@
 .maison .coop-exemple > p:last-child { font-size: 1.06rem; line-height: 1.7; color: rgba(255,255,255,0.86); }
 .maison .coop-photo { position: relative; margin: 0; min-height: 300px; border-radius: 28px; overflow: hidden; box-shadow: 0 28px 60px rgba(18,26,68,0.18); }
 .maison .coop-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.maison #entites .loop-head { margin-bottom: clamp(34px, 4vw, 60px); }
+.maison .coop-suite { margin-top: clamp(36px, 4vw, 56px); }
 .maison .coop-groupe { max-width: 780px; margin: clamp(40px, 5vw, 64px) auto 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .maison .coop-groupe h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); color: var(--navy); }
 .maison .coop-groupe p { margin-top: 14px; font-size: 1.04rem; line-height: 1.75; color: #4a5062; }
@@ -1804,7 +1809,7 @@
   .maison .impl-grid, .maison .projets-grid { grid-template-columns: 1fr; }
   .maison .impl-carte { width: min(100%, 420px); margin-inline: auto; }
   .maison .coop-trajet .ville { padding: 7px 10px; font-size: 0.8rem; }
-  .maison .impl-region .btn, .maison .coop-groupe .btn { white-space: normal; text-align: center; line-height: 1.35; }
+  .maison .impl-region .btn, .maison .entites-fin .btn { white-space: normal; text-align: center; line-height: 1.35; }
 }
 @media (prefers-reduced-motion: reduce) { .maison .coop-trajet path { animation: none; } }
 /* la démarche : les trois étapes côte à côte, visibles d'un coup d'œil */
@@ -1878,12 +1883,12 @@
     modules: { actualites: true },
     /* activer chaque site pays à son ouverture (actif: true) */
     sitesPays: {
-      ma: { url: 'https://brydge-group.ma/', actif: false },
-      cd: { url: 'https://brydge-group.cd/', actif: false },
-      bj: { url: 'https://brydge-group.bj/', actif: false }
+      ma: { url: 'https://brydge-group.ma/', actif: true },
+      cd: { url: 'https://brydge-group.cd/', actif: true },
+      bj: { url: 'https://brydge-group.bj/', actif: true }
     },
     /* pages validées pour ce domaine : à renseigner avant publication */
-    pagesLegales: { mentions: '', confidentialite: '' }
+    pagesLegales: { mentions: 'https://brydge-group.com/mentions-legales/', confidentialite: 'https://brydge-group.com/politique-de-confidentialite/' }
   };
 </script>
 
@@ -1897,9 +1902,9 @@
       <span class="territoire"><span class="long">Afrique</span><span class="court">Afrique</span></span>
     </a>
     <nav class="menu" id="menu" aria-label="Navigation principale">
-      <a href="#groupe">Qui sommes-nous</a>
       <a href="#implantations">Nos implantations</a>
       <a href="#projets">Projets à construire</a>
+      <a href="#entites">Qui sommes-nous</a>
       <a class="groupe-nav" href="https://brydge-group.com/" target="_blank" rel="noopener">Le groupe <span aria-hidden="true">↗</span><span class="sr"> (s'ouvre dans un nouvel onglet)</span></a>
       <a href="#partenariat" class="contact-menu">Proposer un partenariat</a>
     </nav>
@@ -1913,8 +1918,8 @@
 <!-- ===================== 2. PREMIER ÉCRAN EN PLONGÉE ===================== -->
 <section class="plonge" id="top" aria-label="Brydge Group en Afrique">
   <!-- points d'arrivée du menu et des liens : chacun tombe sur une carte -->
-  <!-- point d'arrivée de « Qui sommes-nous » : l'Afrique à gauche, la présentation du groupe à droite -->
-  <span class="ancre" id="groupe" style="top: 90vh"></span>
+  <!-- point d'arrivée de « Nos implantations » : l'Afrique à gauche, les trois pays d'ancrage à droite -->
+  <span class="ancre" id="implantations" style="top: 90vh"></span>
 
   <div class="scene" id="scene">
     <div class="scene-fond" aria-hidden="true"></div>
@@ -1922,8 +1927,8 @@
     <!-- tout ce qui remonte avec la page au premier défilement -->
     <div class="hero-txt" id="hero-txt">
       <div class="haut">
-        <h1>Brydge Group <em>au Maroc, en RDC et au Bénin</em></h1>
-        <p class="hero-intro">Écoles, entreprises, institutions, incubateurs&#8239;: construisons ensemble des projets de formation, de cybersécurité et d'incubation à Casablanca, Kinshasa et Cotonou.</p>
+        <h1>Brydge Group <em>en Afrique</em></h1>
+        <p class="hero-intro">Écoles, entreprises, institutions, incubateurs&#8239;: depuis Casablanca, Kinshasa et Cotonou, construisons partout en Afrique des projets en cybersécurité, en intelligence artificielle et en intelligence économique.</p>
         <div class="btn-row">
           <a class="btn btn-line" href="#implantations">Découvrir nos implantations</a>
           <a class="btn btn-navy" href="#partenariat">Proposer un partenariat</a>
@@ -1948,14 +1953,13 @@
       </div>
     </div>
 
-    <!-- au défilement, l'Afrique glisse à gauche et la présentation du groupe apparaît à droite -->
+    <!-- au défilement, l'Afrique glisse à gauche et les trois implantations apparaissent à droite -->
     <div class="suite" id="suite">
-      <span class="pill-label">Qui sommes-nous</span>
-      <h2 class="sec-title">Brydge Group, un écosystème pour former, sécuriser et entreprendre</h2>
-      <p>Brydge Group réunit, sous une même gouvernance, une école supérieure, une entreprise de cybersécurité et un incubateur. Son ambition : développer les compétences, renforcer les organisations et faire naître de nouvelles entreprises face aux transformations technologiques.</p>
-      <p>Ces activités ne fonctionnent pas côte à côte, mais ensemble. Les besoins du terrain enrichissent les formations, les talents formés renforcent les organisations, et l'expérience acquise fait émerger de nouveaux projets.</p>
-      <p class="fort">Brydge Group en Afrique est l'extension africaine de ce modèle : la même ambition, portée depuis Casablanca, Kinshasa et Cotonou.</p>
-      <a class="lien-suite" href="#entites">Découvrir nos entités <span aria-hidden="true">↓</span></a>
+      <span class="pill-label">Nos implantations</span>
+      <h2 class="sec-title">Trois pays d'ancrage, des partenaires dans toute l'Afrique</h2>
+      <p>Brydge Group est présent au Maroc, en République démocratique du Congo et au Bénin. Casablanca, Kinshasa et Cotonou sont nos points d'appui pour construire des projets avec des écoles, des entreprises, des institutions et des incubateurs.</p>
+      <p class="fort">Votre projet se déroule dans un autre pays d'Afrique&#8239;? Il est le bienvenu, même si nous n'y sommes pas encore implantés.</p>
+      <a class="lien-suite" href="#pays">Voir nos trois implantations <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
@@ -1967,38 +1971,8 @@
      ====================================================================== -->
 <div class="maison">
 
-<!-- =============== LES ENTITÉS DU GROUPE (suite de la présentation) =============== -->
-<section class="band-white on-light cdc" id="entites">
-  <div class="shell">
-    <div class="eco">
-      <article class="eco-carte" data-reveal style="--d:0ms">
-        <span class="logo-ent"><img src="../images/a-mettre-sur-wordpress/logo-estudech.webp" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="role">Former</span>
-        <h3>Estudech</h3>
-        <p>L'école du groupe. Des formations construites à partir des besoins des organisations, qui associent savoirs, pratique et mises en situation.</p>
-      </article>
-      <article class="eco-carte" data-reveal style="--d:100ms">
-        <span class="logo-ent"><img src="../images/a-mettre-sur-wordpress/logo-sicare.webp" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="role">Sécuriser</span>
-        <h3>SICARE</h3>
-        <p>Cybersécurité et formation professionnelle. Maîtrise des risques, protection des systèmes, gestion de crise et formation des équipes.</p>
-      </article>
-      <article class="eco-carte" data-reveal style="--d:200ms">
-        <span class="logo-ent"><img src="../images/a-mettre-sur-wordpress/logo-factoryd.webp" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="role">Entreprendre</span>
-        <h3>FactoryD</h3>
-        <p>L'incubation de projets. Tester une idée, la structurer et en faire une entreprise viable. Lancement prévu en janvier 2027.</p>
-      </article>
-    </div>
-    <div class="entites-fin" data-reveal>
-      <p>Au Maroc, en RDC et au Bénin, nous mettons ces trois métiers au service des acteurs de chaque pays.</p>
-      <a class="btn btn-navy" href="https://brydge-group.com/" target="_blank" rel="noopener">Découvrir Brydge Group <span aria-hidden="true">↗</span><span class="sr"> (s'ouvre dans un nouvel onglet)</span></a>
-    </div>
-  </div>
-</section>
-
 <!-- =============== NOS IMPLANTATIONS EN AFRIQUE =============== -->
-<section class="band-white on-light cdc" id="implantations">
+<section class="band-white on-light cdc" id="pays">
   <div class="shell">
     <div class="impl-titre">
       <span class="eyebrow" data-reveal><span class="tri"></span>Nos implantations en Afrique</span>
@@ -2011,9 +1985,9 @@
       </h2>
     </div>
     <div class="impl-tete">
-      <figure class="impl-photo" data-reveal>
+      <figure class="impl-photo impl-photo-cadre" data-reveal>
         <span class="impl-photo-fond" aria-hidden="true"></span>
-        <img src="../images/a-mettre-sur-wordpress/implantations-cta-equipe.webp" alt="Trois membres des équipes de Brydge Group, souriants, tablettes à la main" width="1536" height="1024" loading="lazy">
+        <img src="../images/a-mettre-sur-wordpress/implantations-cta-equipe.webp" alt="Une professionnelle présente un projet sur une tablette à deux collègues, en réunion de travail" width="1536" height="1024" loading="lazy">
       </figure>
       <div class="impl-txt">
         <p data-reveal style="--d:120ms">Être présents à Casablanca, Kinshasa et Cotonou nous permet de partir des besoins exprimés sur place. Un employeur peut identifier une compétence difficile à recruter, une école proposer de l'intégrer à son programme et un professionnel aider à concevoir un exercice tiré de son métier. Nous souhaitons pouvoir réunir ces interlocuteurs dans chaque pays. La même démarche vaut pour un cabinet qui cherche une expertise complémentaire ou pour un incubateur qui souhaite accompagner un premier prototype.</p>
@@ -2061,8 +2035,9 @@
     </div>
 
     <div class="impl-region" data-reveal>
-      <p>Votre projet concerne un autre pays ou plusieurs territoires&#8239;? Nous accueillons aussi les propositions de coopération régionale.</p>
-      <a class="btn btn-navy" href="#partenariat">Présenter un projet de coopération</a>
+      <h3>Vous souhaitez proposer un projet dans un autre pays d'Afrique&#8239;?</h3>
+      <p>Votre projet peut se dérouler dans un seul pays ou associer des partenaires de plusieurs territoires. Une première idée suffit pour engager la discussion.</p>
+      <a class="btn btn-navy" href="#partenariat">Proposer un partenariat</a>
     </div>
   </div>
 </section>
@@ -2129,7 +2104,7 @@
         </div>
         <div class="projet-texte">
         <h3>Écoles et universités</h3>
-        <p>Quel savoir-faire vos étudiants doivent-ils acquérir sur le terrain&#8239;? À partir de votre programme, vos enseignants et Estudech peuvent concevoir un module commun. En cybersécurité, un expert SICARE peut contribuer à une mise en situation que vos enseignants pourront reprendre avec la promotion.</p>
+        <p>Vous souhaitez intégrer l'intelligence artificielle à l'un de vos enseignements&#8239;? Vos enseignants et Estudech peuvent concevoir un atelier à partir d'un cas de votre filière. Les étudiants pourraient comparer deux outils, vérifier leurs résultats et justifier celui qu'ils retiendraient pour cet usage.</p>
           <a class="link-arrow" href="?partenariat=pedagogie#partenariat" data-partenariat="pedagogie">Proposer un projet pédagogique <span class="a">→</span></a>
         </div>
       </article>
@@ -2179,7 +2154,7 @@
         </div>
         <div class="projet-texte">
         <h3>Fédérations professionnelles et institutions</h3>
-        <p>Plusieurs de vos membres rencontrent la même difficulté&#8239;? Identifions avec eux une première action collective. Une chambre de commerce pourrait, par exemple, réunir des dirigeants pour un exercice de gestion de crise animé avec SICARE. Chaque participant repartirait avec des décisions à examiner dans son organisation.</p>
+        <p>Vos membres souhaitent mieux se préparer à une crise cyber&#8239;? Une chambre de commerce ou une fédération peut réunir des dirigeants pour un exercice animé avec SICARE. À partir d'un scénario commun, chacun pourra examiner les décisions à prendre dans sa propre organisation.</p>
           <a class="link-arrow" href="?partenariat=collectif#partenariat" data-partenariat="collectif">Proposer une action collective <span class="a">→</span></a>
         </div>
       </article>
@@ -2231,7 +2206,7 @@
         </div>
         <div class="projet-texte">
         <h3>Entreprises et cabinets de conseil</h3>
-        <p>Vous accompagnez un client qui souhaite renforcer sa cybersécurité. Votre équipe connaît son organisation et ses contraintes. Avec SICARE, nous pouvons cadrer le besoin, répartir les interventions et préparer une réponse commune. Un premier échange peut porter sur le périmètre de la mission et les compétences à réunir.</p>
+        <p>Vous accompagnez une entreprise qui envisage d'entrer sur un nouveau marché&#8239;? Nous pouvons préparer ensemble une mission d'intelligence économique pour identifier les acteurs en présence, comparer les circuits de distribution et éclairer le choix d'un partenaire local.</p>
           <a class="link-arrow" href="?partenariat=mission#partenariat" data-partenariat="mission">Étudier une mission commune <span class="a">→</span></a>
         </div>
       </article>
@@ -2283,7 +2258,7 @@
         </div>
         <div class="projet-texte">
         <h3>Incubateurs et réseaux entrepreneuriaux</h3>
-        <p>Vous accompagnez des entrepreneurs ou des étudiants qui souhaitent tester une idée&#8239;? En vue du lancement de FactoryD, prévu en janvier 2027, nous souhaitons préparer de premiers projets de co-incubation. Votre structure pourrait réunir quelques futurs utilisateurs pour préciser le besoin. Des étudiants d'Estudech pourraient contribuer au prototype, un expert de SICARE à sa sécurité et un mentor aux premiers essais. L'objectif serait de tester une version simple avec les moyens disponibles avant d'investir davantage. Une fois la solution éprouvée, Brydge Group pourrait mobiliser son réseau commercial pour la faire connaître.</p>
+        <p>Vous accompagnez un entrepreneur qui souhaite tester une idée&#8239;? Avec FactoryD, nous souhaitons construire des projets de co-incubation. Votre structure pourrait réunir de premiers utilisateurs, des étudiants d'Estudech contribuer au prototype et un mentor aider l'entrepreneur à décider de la suite à donner aux essais.</p>
           <a class="link-arrow" href="?partenariat=entrepreneuriat#partenariat" data-partenariat="entrepreneuriat">Proposer un projet de co-incubation <span class="a">→</span></a>
         </div>
       </article>
@@ -2291,12 +2266,47 @@
   </div>
 </section>
 
+<!-- =============== UN PROJET PORTÉ PAR BRYDGE GROUP (présentation regroupée du groupe) =============== -->
+<section class="band-white on-light cdc" id="entites">
+  <div class="shell">
+    <div class="loop-head">
+      <span class="eyebrow" data-reveal><span class="tri"></span>Qui sommes-nous</span>
+      <h2 class="sec-title" data-reveal style="--d:80ms">Un projet porté par Brydge Group</h2>
+      <p class="sec-lead" data-reveal style="--d:150ms">Brydge Group réunit trois domaines d'expertise&#8239;: la cybersécurité, l'intelligence artificielle et l'intelligence économique. Ses trois entités les mettent au service des projets construits avec vous, chacune dans son rôle.</p>
+    </div>
+    <div class="eco">
+      <article class="eco-carte" data-reveal style="--d:0ms">
+        <span class="logo-ent"><img src="../images/a-mettre-sur-wordpress/logo-estudech.webp" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="role">Enseignement supérieur</span>
+        <h3>Estudech</h3>
+        <p>L'école du groupe. Avec les établissements partenaires, Estudech conçoit des enseignements et des ateliers construits à partir de cas réels.</p>
+      </article>
+      <article class="eco-carte" data-reveal style="--d:100ms">
+        <span class="logo-ent"><img src="../images/a-mettre-sur-wordpress/logo-sicare.webp" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="role">Cybersécurité et formation</span>
+        <h3>SICARE</h3>
+        <p>La cybersécurité et la formation professionnelle&#8239;: protection des systèmes, exercices de gestion de crise et formation des équipes.</p>
+      </article>
+      <article class="eco-carte" data-reveal style="--d:200ms">
+        <span class="logo-ent"><img src="../images/a-mettre-sur-wordpress/logo-factoryd.webp" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="role">Incubation</span>
+        <h3>FactoryD</h3>
+        <p>L'incubation de projets&#8239;: tester une idée, la structurer et en faire une entreprise viable.</p>
+      </article>
+    </div>
+    <div class="entites-fin" data-reveal>
+      <p>Pour préparer un projet au Maroc, en RDC, au Bénin, dans un autre pays d'Afrique ou entre plusieurs territoires, votre interlocuteur est Brydge Group.</p>
+      <a class="btn btn-navy" href="https://brydge-group.com/notre-modele/" target="_blank" rel="noopener">Découvrir le modèle de Brydge Group <span aria-hidden="true">↗</span><span class="sr"> (s'ouvre dans un nouvel onglet)</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- =============== LE GROUPE ET LES COOPÉRATIONS ENTRE PAYS =============== -->
-<section class="band-white on-light cdc" id="cooperations">
+<section class="band-lav on-light cdc" id="cooperations">
 
   <div class="shell">
     <div class="loop-head">
-      <span class="eyebrow" data-reveal><span class="tri"></span>Le groupe et les coopérations entre pays</span>
+      <span class="eyebrow" data-reveal><span class="tri"></span>Les coopérations entre pays</span>
       <h2 class="sec-title" data-reveal style="--d:80ms">Ce qu'un projet mené dans un pays peut apporter à un autre</h2>
     </div>
 
@@ -2305,7 +2315,6 @@
         <path d="M 8 60 C 60 88 120 80 150 54 C 172 34 160 14 142 22 C 124 30 136 62 180 70 C 236 80 280 56 312 36 C 344 16 384 16 404 38 C 422 58 400 80 384 66 C 368 52 392 28 430 34 C 470 40 498 62 532 46"/>
       </svg>
     </div>
-    <p class="coop-intro" data-reveal style="--d:120ms">Un projet peut également associer des interlocuteurs en France ou à Montréal si leur contribution répond à un besoin précis. Une école partenaire pourrait, par exemple, solliciter Estudech en France pour préparer avec ses enseignants une mise en situation adaptée à son programme.</p>
 
     <div class="coop">
       <!-- l'exemple concret, présenté comme une possibilité, et une photo à côté -->
@@ -2319,15 +2328,11 @@
         <p>Une étude de cas conçue à Cotonou pourrait, par exemple, servir de point de départ à un atelier à Casablanca. Les professionnels marocains y apporteraient leurs propres situations de travail. Les deux équipes pourraient ensuite partager les enseignements de ces ateliers. Ce type de coopération peut naître directement entre partenaires africains.</p>
       </figure>
       <figure class="coop-photo" data-reveal style="--d:120ms">
-        <img src="../images/a-mettre-sur-wordpress/innovation.jpg" alt="Une équipe réunie autour d'une table pour un atelier de travail" width="1000" height="667" loading="lazy">
+        <img src="../images/a-mettre-sur-wordpress/innovation.jpg" alt="Un groupe de jeunes professionnels travaille autour d'une table avec ordinateurs et carnets lors d'un atelier" width="1000" height="667" loading="lazy">
       </figure>
     </div>
 
-    <div class="coop-groupe" data-reveal>
-      <h3>Un projet porté par Brydge Group</h3>
-      <p>Brydge Group articule trois métiers. Estudech est l'école du groupe. SICARE intervient en cybersécurité et en formation professionnelle. FactoryD, dont le lancement est prévu en janvier 2027, portera l'activité d'incubation. Pour préparer un projet au Maroc, en RDC, au Bénin ou entre plusieurs pays, votre interlocuteur est Brydge Group.</p>
-      <a class="btn btn-navy" href="https://brydge-group.com/notre-modele/" target="_blank" rel="noopener">Découvrir le modèle de Brydge Group <span aria-hidden="true">↗</span><span class="sr"> (s'ouvre dans un nouvel onglet)</span></a>
-    </div>
+    <p class="coop-intro coop-suite" data-reveal>Un projet peut également associer des interlocuteurs en France ou à Montréal si leur contribution répond à un besoin précis. Une école partenaire pourrait, par exemple, solliciter Estudech en France pour préparer avec ses enseignants une mise en situation adaptée à son programme.</p>
   </div>
 </section>
 
@@ -2468,7 +2473,7 @@
       </div>
       <div>
         <h4>Brydge Group en Afrique</h4>
-        <ul><li><a href="#groupe">Qui sommes-nous</a></li><li><a href="#implantations">Nos implantations</a></li><li><a href="#projets">Projets à construire</a></li><li><a href="#partenariat">Proposer un partenariat</a></li></ul>
+        <ul><li><a href="#implantations">Nos implantations</a></li><li><a href="#projets">Projets à construire</a></li><li><a href="#entites">Qui sommes-nous</a></li><li><a href="#partenariat">Proposer un partenariat</a></li></ul>
       </div>
       <div>
         <h4>Le groupe</h4>
@@ -2529,7 +2534,7 @@
         liens.forEach(function (a) { a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['groupe', 'implantations', 'projets'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    ['implantations', 'projets', 'entites'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
   /* ---------- liens vers les sites pays : actifs un par un, à leur ouverture ---------- */
@@ -2666,7 +2671,7 @@ window.AFRIQUE3D = {"anneaux":[[[22.2,-6.68],[21.74,-7.91],[21.8,-8.48],[22.44,-
   var scene = document.getElementById('scene');
   var cadre = document.getElementById('cube-cadre');
   var suite = document.getElementById('suite');
-  var ancre = document.getElementById('groupe');
+  var ancre = document.getElementById('implantations');
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduit) { sec.classList.add('statique'); window.__plongeVisible = true; return; }
 
